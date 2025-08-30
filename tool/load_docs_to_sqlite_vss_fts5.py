@@ -1,6 +1,7 @@
 import os
 import sqlite3
 import glob
+from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv
 import sys
@@ -61,7 +62,7 @@ def create_tables(conn):
 
     cursor.execute(f"""
     CREATE VIRTUAL TABLE documents_vec USING vec0(
-        embedding({embedding_dim})
+        embedding float[{embedding_dim}]
     )
     """)
     
@@ -76,15 +77,16 @@ def create_tables(conn):
     print(f"Database tables created for embedding dimension: {embedding_dim}")
 
 def load_documents():
-    """Loads and chunks documents from the DOCS_DIR."""
+    """Loads and chunks documents from the DOCS_DIR using a text splitter."""
     docs = []
+    text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
     for ext in ["*.txt", "*.md"]:
         for file_path in glob.glob(os.path.join(DOCS_DIR, ext)):
             with open(file_path, 'r', encoding='utf-8') as f:
-                paragraphs = f.read().split('\n\n')
-                for para in paragraphs:
-                    if para.strip():
-                        docs.append({"source": os.path.basename(file_path), "content": para.strip()})
+                content = f.read()
+                chunks = text_splitter.split_text(content)
+                for chunk in chunks:
+                    docs.append({"source": os.path.basename(file_path), "content": chunk})
     return docs
 
 def main():

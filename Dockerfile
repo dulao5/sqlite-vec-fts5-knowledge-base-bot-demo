@@ -4,21 +4,25 @@ FROM python:3.11-slim
 # Set the working directory in the container
 WORKDIR /knowledge_base_bot
 
-# 1. Install dependencies
+# 1. Install all required dependencies including build tools
 RUN apt-get update && apt-get install -y --no-install-recommends \
     wget \
     tar \
-    file \
-    libsqlite3-dev \
+    git \
     build-essential \
     gettext-base \
-    git \
+    libsqlite3-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# 2. Download the correct, hard-coded binary based on architecture.
-# This is the simplest, most direct, and most robust approach.
-ARG TARGETARCH
-RUN case ${TARGETARCH} in       "amd64") DOWNLOAD_URL="https://github.com/asg017/sqlite-vec/releases/download/v0.1.6/sqlite-vec-0.1.6-loadable-linux-x86_64.tar.gz" ;;       "arm64") DOWNLOAD_URL="https://github.com/asg017/sqlite-vec/releases/download/v0.1.6/sqlite-vec-0.1.6-loadable-linux-aarch64.tar.gz" ;;       *) echo "Unsupported architecture: ${TARGETARCH}" && exit 1 ;;     esac &&     echo "Downloading from ${DOWNLOAD_URL}" &&     wget -q "${DOWNLOAD_URL}" -O vec.tar.gz &&     tar -xzf vec.tar.gz &&     mv *.so /usr/local/lib/vec0.so &&     rm -rf vec.tar.gz &&     ldconfig
+# 2. Build sqlite-vec from source
+RUN git clone --depth 1 --branch v0.1.6 https://github.com/asg017/sqlite-vec.git \
+    && cd sqlite-vec \
+    && make loadable \
+    && mkdir -p /usr/local/lib \
+    && mv dist/vec0.so /usr/local/lib/ \
+    && cd .. \
+    && rm -rf sqlite-vec \
+    && ldconfig
 
 # 3. Copy requirements file and install other dependencies
 COPY requirements.txt .

@@ -85,3 +85,6 @@ sqlite_db/*.db-journal
 # Docker
 .dockerignore
 docker-compose.override.yml
+
+# sqlite database
+sqlite_db/*.db
