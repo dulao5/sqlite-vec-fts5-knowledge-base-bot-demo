@@ -12,7 +12,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     gettext-base \
     libsqlite3-dev \
+    jq \
+    curl \
     && rm -rf /var/lib/apt/lists/*
+
+# Install Rust toolchain for sudachipy
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable
+
+ENV PATH="/root/.cargo/bin:$PATH"
 
 # 2. Build sqlite-vec from source
 RUN git clone --depth 1 --branch v0.1.6 https://github.com/asg017/sqlite-vec.git \
@@ -30,8 +37,8 @@ RUN pip install --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt && \
     pip install --upgrade spacy
 
-# 4. Download the spaCy model
-RUN python -m spacy download en_core_web_sm
+# Download the spaCy models for experiment directly from GitHub releases
+RUN pip install --no-cache-dir     https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl     https://github.com/explosion/spacy-models/releases/download/ja_core_news_sm-3.7.0/ja_core_news_sm-3.7.0-py3-none-any.whl     https://github.com/explosion/spacy-models/releases/download/zh_core_web_sm-3.7.0/zh_core_web_sm-3.7.0-py3-none-any.whl
 
 # 5. Copy the rest of the application's code
 COPY . .
