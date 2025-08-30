@@ -1,0 +1,12 @@
+streamlit
+langchain
+langchain-openai
+# New, easier to install vector search library - INSTALLED FROM SOURCE IN DOCKERFILE
+keybert
+spacy
+lightgbm
+numpy
+pandas
+sentence-transformers
+python-dotenv
+pytest

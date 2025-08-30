@@ -1,0 +1,301 @@
+{
+  "build_info": {
+    "sqlite_dist_version": "TODO"
+  },
+  "artifacts": [
+    {
+      "kind": "sqlpkg",
+      "name": "sqlpkg.json",
+      "path": "distx/sqlpkg/sqlpkg.json",
+      "checksum_sha256": "67a36efda8a74ce1ded852caaf6b8b057895b210ec681d11633378013c7baf90",
+      "size": 417
+    },
+    {
+      "kind": "spm",
+      "name": "spm.json",
+      "path": "distx/spm/spm.json",
+      "checksum_sha256": "2fbd48c234be848f52c1c1d31e242b546e12106c0afcc3593983fa201c165a06",
+      "size": 5365
+    },
+    {
+      "kind": "amalgamation",
+      "name": "sqlite-vec-0.1.6-amalgamation.tar.gz",
+      "path": "distx/amalgamation/sqlite-vec-0.1.6-amalgamation.tar.gz",
+      "checksum_sha256": "99b6ec36e9d259d91bd6cb2c053c3a7660f8791eaa66126c882a6a4557e57d6a",
+      "size": 51443
+    },
+    {
+      "kind": "amalgamation",
+      "name": "sqlite-vec-0.1.6-amalgamation.zip",
+      "path": "distx/amalgamation/sqlite-vec-0.1.6-amalgamation.zip",
+      "checksum_sha256": "0664b8c3c3fa5c53d0c9182de20c5206cce74038bdfbcd77e37366e988d11dba",
+      "size": 51603
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.6-loadable-android-aarch64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-loadable-android-aarch64.tar.gz",
+      "checksum_sha256": "9576fd156a0bd9caa009f9bf8c15e69e69b1246c86607e5232ceafce1951f934",
+      "size": 57840
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.6-loadable-ios-aarch64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-loadable-ios-aarch64.tar.gz",
+      "checksum_sha256": "3fe911095630a401d906facaed1dbec026f0abaec0d9807f607ee73f38191e7f",
+      "size": 47240
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.6-loadable-iossimulator-aarch64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-loadable-iossimulator-aarch64.tar.gz",
+      "checksum_sha256": "a134a7567c1b3fdbb8c411e3fe94621bc736377b3bf18f99277b4103d0f2a3c1",
+      "size": 49553
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.6-loadable-macos-aarch64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-loadable-macos-aarch64.tar.gz",
+      "checksum_sha256": "142e195b654092632fecfadbad2825f3140026257a70842778637597f6b8c827",
+      "size": 52113
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.6-loadable-macos-x86_64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-loadable-macos-x86_64.tar.gz",
+      "checksum_sha256": "35d014e5f7bcac52645a97f1f1ca34fdb51dcd61d81ac6e6ba1c712393fbf8fd",
+      "size": 52279
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.6-loadable-android-armv7a.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-loadable-android-armv7a.tar.gz",
+      "checksum_sha256": "022200d58a3e65c8ab7f8782b04a369a472b80fbb2652af41974a2a9fbfe8239",
+      "size": 57868
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.6-loadable-windows-x86_64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-loadable-windows-x86_64.tar.gz",
+      "checksum_sha256": "f1c615577ad2e692d1e2fe046fe65994dafd8a8cae43e9e864f5f682dc295964",
+      "size": 139812
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.6-loadable-android-x86_64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-loadable-android-x86_64.tar.gz",
+      "checksum_sha256": "8380e02d9b62ac2d17dc04d5fd2a6b31646544b2407d3eadec2e33c30bc426f9",
+      "size": 58413
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.6-loadable-linux-x86_64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-loadable-linux-x86_64.tar.gz",
+      "checksum_sha256": "438e0df29f3f8db3525b3aa0dcc0a199869c0bcec9d7abc5b51850469caf867f",
+      "size": 57794
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.6-loadable-android-i686.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-loadable-android-i686.tar.gz",
+      "checksum_sha256": "c72d3d061192f6066afbbd7f4576af39d3249690af4e01bd00f05f1b2c0337f6",
+      "size": 59298
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.6-loadable-iossimulator-x86_64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-loadable-iossimulator-x86_64.tar.gz",
+      "checksum_sha256": "a404a3d09293faddb0ea1fd42a80460035dbe8216c9318232f81d58612962409",
+      "size": 51074
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.6-loadable-linux-aarch64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-loadable-linux-aarch64.tar.gz",
+      "checksum_sha256": "d6e4ba12c5c0186eaab42fb4449b311008d86ffd943e6377d7d88018cffab3aa",
+      "size": 48859
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.6-static-ios-aarch64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-static-ios-aarch64.tar.gz",
+      "checksum_sha256": "63f18a222deb6de992a1edd58998dedc9adf2fa0cf3a56a7192e0be7d8d81651",
+      "size": 172842
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.6-static-iossimulator-aarch64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-static-iossimulator-aarch64.tar.gz",
+      "checksum_sha256": "ade446ea43f2076877ff42f2c9ec93ec12845f8e53b22139ce004ecdb192757c",
+      "size": 175707
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.6-static-macos-aarch64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-static-macos-aarch64.tar.gz",
+      "checksum_sha256": "4d25de24eeaeeae1a5385c5a79ca377049d62ce8800a882780a909423d1bb882",
+      "size": 62372
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.6-static-macos-x86_64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-static-macos-x86_64.tar.gz",
+      "checksum_sha256": "13c3699119c5d02cc72b7a57e3c0e5ad1637a032cd694878a9e988a7cb59658b",
+      "size": 56616
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.6-static-linux-x86_64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-static-linux-x86_64.tar.gz",
+      "checksum_sha256": "7db8a6f3a963c08eabf3fe591dde330757fb1033706bb375f61e496dbb20a3ed",
+      "size": 63765
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.6-static-iossimulator-x86_64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-static-iossimulator-x86_64.tar.gz",
+      "checksum_sha256": "17e44ae9151047a09458cd0dc25c0a2260b4141b69a0557ff8d65e4b58854496",
+      "size": 169840
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.6-static-linux-aarch64.tar.gz",
+      "path": "distx/github_releases/sqlite-vec-0.1.6-static-linux-aarch64.tar.gz",
+      "checksum_sha256": "f96a4a9cc91d520f27404c4e5819ec6f7ec8052b9ce4d4ff1a7820d4c5ff4190",
+      "size": 55840
+    },
+    {
+      "kind": "pip",
+      "name": "sqlite_vec-0.1.6-py3-none-macosx_11_0_arm64.whl",
+      "path": "distx/pip/sqlite_vec-0.1.6-py3-none-macosx_11_0_arm64.whl",
+      "checksum_sha256": "fdca35f7ee3243668a055255d4dee4dea7eed5a06da8cad409f89facf4595361",
+      "size": 165242
+    },
+    {
+      "kind": "pip",
+      "name": "sqlite_vec-0.1.6-py3-none-macosx_10_6_x86_64.whl",
+      "path": "distx/pip/sqlite_vec-0.1.6-py3-none-macosx_10_6_x86_64.whl",
+      "checksum_sha256": "77491bcaa6d496f2acb5cc0d0ff0b8964434f141523c121e313f9a7d8088dee3",
+      "size": 164075
+    },
+    {
+      "kind": "pip",
+      "name": "sqlite_vec-0.1.6-py3-none-win_amd64.whl",
+      "path": "distx/pip/sqlite_vec-0.1.6-py3-none-win_amd64.whl",
+      "checksum_sha256": "c65bcfd90fa2f41f9000052bcb8bb75d38240b2dae49225389eca6c3136d3f0c",
+      "size": 281540
+    },
+    {
+      "kind": "pip",
+      "name": "sqlite_vec-0.1.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux1_x86_64.whl",
+      "path": "distx/pip/sqlite_vec-0.1.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux1_x86_64.whl",
+      "checksum_sha256": "823b0493add80d7fe82ab0fe25df7c0703f4752941aee1c7b2b02cec9656cb24",
+      "size": 151556
+    },
+    {
+      "kind": "pip",
+      "name": "sqlite_vec-0.1.6-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "path": "distx/pip/sqlite_vec-0.1.6-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "checksum_sha256": "7b0519d9cd96164cd2e08e8eed225197f9cd2f0be82cb04567692a0a4be02da3",
+      "size": 103704
+    },
+    {
+      "kind": "datasette",
+      "name": "datasette_sqlite_vec-0.1.6-py3-none-any.whl",
+      "path": "distx/datasette/datasette_sqlite_vec-0.1.6-py3-none-any.whl",
+      "checksum_sha256": "f1887a232d1ee983c3accb4d33b6afc0539b055bf087a73ecc9851b0622bea4f",
+      "size": 2245
+    },
+    {
+      "kind": "sqlite-utils",
+      "name": "sqlite_utils_sqlite_vec-0.1.6-py3-none-any.whl",
+      "path": "distx/sqlite_utils/sqlite_utils_sqlite_vec-0.1.6-py3-none-any.whl",
+      "checksum_sha256": "9d9676c33f4c241320e48049bd4c4e1e8703642e75714f274fdd0c4e3bf9620b",
+      "size": 2317
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec-wasm-demo.tar.gz",
+      "path": "distx/npm/sqlite-vec-wasm-demo.tar.gz",
+      "checksum_sha256": "1cbc501e8f17a0b8df535f9f4f5c2659df17fa799e440da22701111f9e2761cf",
+      "size": 3025329
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec-darwin-arm64.tar.gz",
+      "path": "distx/npm/sqlite-vec-darwin-arm64.tar.gz",
+      "checksum_sha256": "987dbb08bb2238b80eb99fa891832a3478f14f97032ae0c8ec3537b6fa389624",
+      "size": 52510
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec-darwin-x64.tar.gz",
+      "path": "distx/npm/sqlite-vec-darwin-x64.tar.gz",
+      "checksum_sha256": "ee709fdb5309d2fd593deb851989c672a55c4b87a3542900f3665f0eca44365f",
+      "size": 52641
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec-windows-x64.tar.gz",
+      "path": "distx/npm/sqlite-vec-windows-x64.tar.gz",
+      "checksum_sha256": "3cc69bb2ee6f27ddb74edf914d11cd19feea0e42797410dcf6d2bde1adad329f",
+      "size": 140243
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec-linux-x64.tar.gz",
+      "path": "distx/npm/sqlite-vec-linux-x64.tar.gz",
+      "checksum_sha256": "5b64731b24df9b3aaab4ef8c52aa4d04cec32be0da0de1d84c9c910c08eae0f8",
+      "size": 58157
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec-linux-arm64.tar.gz",
+      "path": "distx/npm/sqlite-vec-linux-arm64.tar.gz",
+      "checksum_sha256": "8cb44b0dbfb9a3e5edd1bbf507580eab40b03d1736129117c434690c4146624c",
+      "size": 49210
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec.tar.gz",
+      "path": "distx/npm/sqlite-vec.tar.gz",
+      "checksum_sha256": "448c722f94de3a93171104192d6cae46cd083c193719de10acfe16af4f70d6c3",
+      "size": 1351
+    },
+    {
+      "kind": "gem",
+      "name": "sqlite-vec-0.1.6-arm64-darwin.gem",
+      "path": "distx/gem/sqlite-vec-0.1.6-arm64-darwin.gem",
+      "checksum_sha256": "5ae47f06d9fe181db5f2fa9e46fbfab0df5e48ad0c4ec204df7a018f175cacb0",
+      "size": 56320
+    },
+    {
+      "kind": "gem",
+      "name": "sqlite-vec-0.1.6-x86_64-darwin.gem",
+      "path": "distx/gem/sqlite-vec-0.1.6-x86_64-darwin.gem",
+      "checksum_sha256": "0f23b611c4e6abb4ebf0dc593fcabe7b40c0be127d532d664ed85a8adade9607",
+      "size": 56320
+    },
+    {
+      "kind": "gem",
+      "name": "sqlite-vec-0.1.6-x86_64-mingw32.gem",
+      "path": "distx/gem/sqlite-vec-0.1.6-x86_64-mingw32.gem",
+      "checksum_sha256": "a3756fab0bd45d265852701edee3169e446abdf40a478026ac388e270ce54901",
+      "size": 143872
+    },
+    {
+      "kind": "gem",
+      "name": "sqlite-vec-0.1.6-x86_64-linux.gem",
+      "path": "distx/gem/sqlite-vec-0.1.6-x86_64-linux.gem",
+      "checksum_sha256": "de4aea7710afa648908f596abb5f67563a5f80c20b5f57c00c1156ac4142764f",
+      "size": 61952
+    },
+    {
+      "kind": "gem",
+      "name": "sqlite-vec-0.1.6-arm64-linux.gem",
+      "path": "distx/gem/sqlite-vec-0.1.6-arm64-linux.gem",
+      "checksum_sha256": "44265398a576f295d23c98735a2037bd18b27193cf4b160ff19adae77a65fa9e",
+      "size": 52736
+    }
+  ]
+}

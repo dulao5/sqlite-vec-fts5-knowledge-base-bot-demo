@@ -1,0 +1,14 @@
+Gemini is a family of multimodal models by Google.
+
+Gemini was announced on December 6, 2023. It is positioned as a competitor to OpenAI's GPT-4.
+The initial version, Gemini 1.0, was trained to be multimodal, using a mixture of experts architecture. It was not trained on a single modality (like text) and then had other modalities added later.
+
+There are three main versions of the Gemini 1.0 model:
+1.  **Ultra**: The most powerful model, designed for highly complex tasks. It is the first model to outperform human experts on MMLU (Massive Multitask Language Understanding).
+2.  **Pro**: A high-performing, balanced model suitable for a wide range of tasks.
+3.  **Nano**: The most efficient model, designed for on-device applications.
+
+In February 2024, Google released Gemini 1.5, which features a Mixture-of-Experts (MoE) architecture and a breakthrough in long-context understanding, capable of processing up to 1 million tokens. The standard version of 1.5 Pro has a 128,000-token context window.
+
+The pricing for the API is competitive. For example, Gemini 1.5 Pro costs $7 per million tokens for input.
+The model family also includes specialized models like Flash, which is optimized for speed and efficiency.
