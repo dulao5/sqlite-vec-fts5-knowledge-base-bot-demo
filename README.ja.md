@@ -75,7 +75,7 @@ Webアプリケーションは `http://localhost:8501` で利用可能になり�
 **新しいターミナル**を開き、次のコマンドを実行します：
 
 ```bash
-docker-compose exec agent python tool/load_docs_to_sqlite_vss_fts5.py
+docker-compose exec agent python tool/load_docs_to_sqlite_vec_fts5.py
 ```
 
 このスクリプトは次の処理を行います：

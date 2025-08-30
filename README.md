@@ -75,7 +75,7 @@ Before you can ask questions, you need to process your documents and load them i
 Open a **new terminal** and run the following command:
 
 ```bash
-docker-compose exec agent python tool/load_docs_to_sqlite_vss_fts5.py
+docker-compose exec agent python tool/load_docs_to_sqlite_vec_fts5.py
 ```
 
 This script will:

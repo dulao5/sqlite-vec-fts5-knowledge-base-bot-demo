@@ -75,7 +75,7 @@ Web 应用将在 `http://localhost:8501` 上可用。
 打开一个 **新的终端** 并运行以下命令：
 
 ```bash
-docker-compose exec agent python tool/load_docs_to_sqlite_vss_fts5.py
+docker-compose exec agent python tool/load_docs_to_sqlite_vec_fts5.py
 ```
 
 该脚本将：
