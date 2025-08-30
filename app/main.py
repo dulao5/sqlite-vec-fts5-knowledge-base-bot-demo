@@ -20,7 +20,7 @@ except ImportError as e:
 
 st.set_page_config(page_title="SQLite RAG Agent", layout="wide")
 
-st.title("SQLite Hybrid Search Q&A Agent (小而美方案)")
+st.title("SQLite Hybrid Search Q&A Agent")
 st.markdown("This agent uses a hybrid retrieval system (Vector Search + Full-Text Search) on a SQLite database to answer questions based on documents in the `./docs` directory.")
 
 # Check for prerequisites
@@ -44,6 +44,51 @@ def load_qa_system():
         return None
 
 qa_system = load_qa_system()
+
+def display_debug_info(search_details):
+    """Display debug information in the sidebar."""
+    with st.sidebar:
+        st.subheader("🔍 Debug Information")
+        
+        # Display extracted keywords
+        st.write("Keywords Extracted:")
+        st.write(search_details.get('keywords', []))
+        
+        # Display vector search results
+        st.write("Vector Search Results (Top 5)")
+        vec_results = search_details.get('vec_results', [])
+        if vec_results:
+            for idx, result in enumerate(vec_results[:5]):
+                st.write(f"#{idx + 1} (distance: {result['distance']:.4f})")
+                st.write(f"Source: {result['source']}")
+                st.write(f"Content: {result['content'][:200]}...")
+                st.write("---")
+        else:
+            st.write("No vector search results.")
+        
+        # Display FTS results
+        st.write("FTS Search Results (Top 5)")
+        fts_results = search_details.get('fts_results', [])
+        if fts_results:
+            for idx, result in enumerate(fts_results[:5]):
+                st.write(f"#{idx + 1} (rank: {result.get('rank', 'N/A')})")
+                st.write(f"Source: {result['source']}")
+                st.write(f"Content: {result['content'][:200]}...")
+                st.write("---")
+        else:
+            st.write("No FTS results.")
+        
+        # Display final results
+        st.write("Final Combined Results (Top N)")
+        final_results = search_details.get('final_results', [])
+        if final_results:
+            for idx, result in enumerate(final_results):
+                st.write(f"#{idx + 1} (score: {result.get('score', 'N/A'):.4f})")
+                st.write(f"Source: {result['source']}")
+                st.write(f"Content: {result['content'][:200]}...")
+                st.write("---")
+        else:
+            st.write("No final results.")
 
 def main():
     try:
@@ -75,27 +120,8 @@ def main():
                             
                             st.markdown(answer)
                             
-                            with st.expander("View Debug Information"):
-                                st.subheader("Vector Search Results (Top 5)")
-                                if details.get('vss_results'):
-                                    for res in details['vss_results'][:5]:
-                                        st.code(f"Source: {res.get('source', 'N/A')} (Chunk #{res.get('chunk_num', 'N/A')})\nDistance: {res.get('distance', 0.0):.4f}\nContent: {res.get('content', '')[:100]}...", language=None)
-                                else:
-                                    st.warning("No vector search results.")
-
-                                st.subheader("Full-Text Search Results (Top 5)")
-                                if details.get('fts_results'):
-                                    for res in details['fts_results'][:5]:
-                                        st.code(f"Source: {res.get('source', 'N/A')} (Chunk #{res.get('chunk_num', 'N/A')})\nBM25 Rank: {res.get('rank', 0.0):.4f}\nContent: {res.get('content', '')[:100]}...", language=None)
-                                else:
-                                    st.warning("No full-text search results.")
-
-                                st.subheader("Re-ranked Final Results")
-                                if details.get('final_results'):
-                                    for res in details['final_results']:
-                                        st.code(f"Source: {res.get('source', 'N/A')} (Chunk #{res.get('chunk_num', 'N/A')})\nFinal Score: {res.get('score', 0.0):.4f}\nContent: {res.get('content', '')[:100]}...", language=None)
-                                else:
-                                    st.warning("No final results.")
+                            # Display debug information
+                            display_debug_info(details)
 
                             # Add assistant response to chat history
                             st.session_state.messages.append({"role": "assistant", "content": answer})
