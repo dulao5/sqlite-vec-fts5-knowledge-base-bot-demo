@@ -9,4 +9,5 @@ pandas
 sentence-transformers
 python-dotenv
 pytest
+langdetect
 pip-tools

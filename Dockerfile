@@ -32,10 +32,10 @@ RUN git clone --depth 1 --branch v0.1.6 https://github.com/asg017/sqlite-vec.git
     && ldconfig
 
 # 3. Copy requirements.in and generate/install dependencies
-COPY requirements.in .
-RUN pip install --no-cache-dir pip-tools && \
-    pip-compile requirements.in && \
-    pip install --no-cache-dir -r requirements.txt
+COPY requirements.* .
+# RUN pip install --no-cache-dir pip-tools && \
+#     pip-compile requirements.in && \
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Download the spaCy models for experiment directly from GitHub releases
 RUN pip install --no-cache-dir     https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl     https://github.com/explosion/spacy-models/releases/download/ja_core_news_sm-3.7.0/ja_core_news_sm-3.7.0-py3-none-any.whl     https://github.com/explosion/spacy-models/releases/download/zh_core_web_sm-3.7.0/zh_core_web_sm-3.7.0-py3-none-any.whl
