@@ -24,9 +24,11 @@ RUN git clone --depth 1 --branch v0.1.6 https://github.com/asg017/sqlite-vec.git
     && rm -rf sqlite-vec \
     && ldconfig
 
-# 3. Copy requirements file and install other dependencies
+# 3. Copy requirements file and install/upgrade dependencies
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt && \
+    pip install --upgrade spacy
 
 # 4. Download the spaCy model
 RUN python -m spacy download en_core_web_sm
