@@ -64,24 +64,55 @@ if qa_system:
         with st.chat_message("assistant"):
             with st.spinner("Thinking... (Performing hybrid search and generating answer)"):
                 try:
-                    answer, sources = qa_system.answer(prompt)
+                    answer, details = qa_system.answer(prompt)
+                    
+                    # Display keywords that were used for the search
+                    if details.get('keywords'):
+                        st.info(f"🔍 Searched for keywords: `{', '.join(details['keywords'])}`")
                     
                     st.markdown(answer)
                     
-                    with st.expander("View Retrieved Sources"):
-                        if sources:
-                            for i, source in enumerate(sources):
-                                st.info(f"**Source {i+1} (ID: {source['id']}, Score: {source['score']:.4f}) - {source['source']}**")
-                                st.text(source['content'])
+                    with st.expander("View Debug Information"):
+                        st.subheader("Vector Search Results (Top 5)")
+                        if details.get('vss_results'):
+                            for res in details['vss_results'][:5]:
+                                st.code(f"Source: {res.get('source', 'N/A')} (Chunk #{res.get('chunk_num', 'N/A')})\nDistance: {res.get('distance', 0.0):.4f}\nContent: {res.get('content', '')[:100]}...", language=None)
                         else:
-                            st.warning("No sources were retrieved for this query.")
+                            st.warning("No vector search results.")
+
+                        st.subheader("Full-Text Search Results (Top 5)")
+                        if details.get('fts_results'):
+                            for res in details['fts_results'][:5]:
+                                st.code(f"Source: {res.get('source', 'N/A')} (Chunk #{res.get('chunk_num', 'N/A')})\nBM25 Rank: {res.get('rank', 0.0):.4f}\nContent: {res.get('content', '')[:100]}...", language=None)
+                        else:
+                            st.warning("No full-text search results.")
+
+                        st.subheader("Re-ranked Final Results")
+                        if details.get('final_results'):
+                            for res in details['final_results']:
+                                st.code(f"Source: {res.get('source', 'N/A')} (Chunk #{res.get('chunk_num', 'N/A')})\nFinal Score: {res.get('score', 0.0):.4f}\nContent: {res.get('content', '')[:100]}...", language=None)
+                        else:
+                            st.warning("No final results.")
 
                     # Add assistant response to chat history
                     st.session_state.messages.append({"role": "assistant", "content": answer})
 
                 except Exception as e:
-                    error_message = f"An error occurred: {e}"
-                    st.error(error_message)
-                    st.session_state.messages.append({"role": "assistant", "content": error_message})
+                    # Log the full error to the console for detailed diagnosis
+                    print("--- ERROR --- A critical error occurred in the Streamlit app ---")
+                    traceback.print_exc()
+                    print("-----------------------------------------------------------------")
+
+                    # Display a more informative error in the Streamlit UI
+                    st.error(f"An error occurred: **{type(e).__name__}**")
+                    st.write(e)
+                    
+                    # Show the full traceback in an expander for technical users
+                    with st.expander("View Full Error Traceback"):
+                        st.code(traceback.format_exc())
+
+                    # Also add a simplified error to the chat history
+                    error_message_for_history = f"Error: {type(e).__name__}"
+                    st.session_state.messages.append({"role": "assistant", "content": error_message_for_history})
 else:
     st.error("Q&A System could not be loaded. Please check the logs for errors.")

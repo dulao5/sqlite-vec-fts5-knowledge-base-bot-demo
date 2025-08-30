@@ -40,7 +40,9 @@ def create_tables(conn):
     CREATE TABLE documents (
         id INTEGER PRIMARY KEY,
         source TEXT NOT NULL,
-        content TEXT NOT NULL UNIQUE
+        chunk_num INTEGER NOT NULL,
+        content TEXT NOT NULL,
+        UNIQUE(source, chunk_num, content)
     )
     """)
     
@@ -85,8 +87,8 @@ def load_documents():
             with open(file_path, 'r', encoding='utf-8') as f:
                 content = f.read()
                 chunks = text_splitter.split_text(content)
-                for chunk in chunks:
-                    docs.append({"source": os.path.basename(file_path), "content": chunk})
+                for i, chunk in enumerate(chunks):
+                    docs.append({"source": os.path.basename(file_path), "content": chunk, "chunk_num": i + 1})
     return docs
 
 def main():
@@ -121,7 +123,8 @@ def main():
 
     print("Inserting data into database...")
     for i, doc in enumerate(docs):
-        cursor.execute("INSERT INTO documents (source, content) VALUES (?, ?)", (doc['source'], doc['content']))
+        # Insert into main table
+        cursor.execute("INSERT INTO documents (source, chunk_num, content) VALUES (?, ?, ?)", (doc['source'], doc['chunk_num'], doc['content']))
         row_id = cursor.lastrowid
         
         embedding = np.array(doc_embeddings[i], dtype=np.float32).tobytes()
