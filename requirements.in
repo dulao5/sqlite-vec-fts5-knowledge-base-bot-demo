@@ -1,0 +1,12 @@
+streamlit
+langchain
+langchain-openai
+keybert
+spacy
+lightgbm
+numpy
+pandas
+sentence-transformers
+python-dotenv
+pytest
+pip-tools
