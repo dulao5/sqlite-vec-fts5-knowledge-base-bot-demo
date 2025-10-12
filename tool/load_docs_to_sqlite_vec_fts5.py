@@ -10,9 +10,12 @@ import numpy as np
 # Add project root to sys.path
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lib.config import DB_PATH, DOCS_DIR, EMBEDDING_MODEL, OPENAI_API_KEY
+from lib.text_processing import preprocess_for_indexing
 
 # Load environment variables from .env file
 load_dotenv()
+
+# --- Database Functions ---
 
 def get_db_connection():
     """Establishes a connection to the SQLite database and loads the vec extension."""
@@ -42,16 +45,16 @@ def create_tables(conn):
         source TEXT NOT NULL,
         chunk_num INTEGER NOT NULL,
         content TEXT NOT NULL,
+        content_fts TEXT,
         UNIQUE(source, chunk_num, content)
     )
     """)
     
     cursor.execute("""
     CREATE VIRTUAL TABLE documents_fts USING fts5(
-        content,
+        content_fts,
         content='documents',
-        content_rowid='id',
-        tokenize='porter unicode61'
+        content_rowid='id'
     )
     """)
     
@@ -71,7 +74,7 @@ def create_tables(conn):
     cursor.executescript("""
     CREATE TRIGGER documents_after_insert AFTER INSERT ON documents
     BEGIN
-        INSERT INTO documents_fts(rowid, content) VALUES (new.id, new.content);
+        INSERT INTO documents_fts(rowid, content_fts) VALUES (new.id, new.content_fts);
     END;
     """)
     
@@ -108,6 +111,11 @@ def main():
 
     print(f"Found {len(docs)} document chunks to process.")
     
+    # Preprocess content for FTS
+    print("Preprocessing text for Full-Text Search...")
+    for doc in docs:
+        doc['content_fts'] = preprocess_for_indexing(doc['content'])
+
     embeddings = OpenAIEmbeddings(model=EMBEDDING_MODEL, openai_api_key=OPENAI_API_KEY)
     cursor = conn.cursor()
     
@@ -124,7 +132,8 @@ def main():
     print("Inserting data into database...")
     for i, doc in enumerate(docs):
         # Insert into main table
-        cursor.execute("INSERT INTO documents (source, chunk_num, content) VALUES (?, ?, ?)", (doc['source'], doc['chunk_num'], doc['content']))
+        cursor.execute("INSERT INTO documents (source, chunk_num, content, content_fts) VALUES (?, ?, ?, ?)", 
+                       (doc['source'], doc['chunk_num'], doc['content'], doc['content_fts']))
         row_id = cursor.lastrowid
         
         embedding = np.array(doc_embeddings[i], dtype=np.float32).tobytes()

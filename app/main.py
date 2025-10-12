@@ -83,7 +83,9 @@ def display_debug_info(search_details):
         final_results = search_details.get('final_results', [])
         if final_results:
             for idx, result in enumerate(final_results):
-                st.write(f"#{idx + 1} (score: {result.get('score', 'N/A'):.4f})")
+                score = result.get('score', 'N/A')
+                score_display = f"{score:.4f}" if isinstance(score, float) else score
+                st.write(f"#{idx + 1} (score: {score_display})")
                 st.write(f"Source: {result['source']}")
                 st.write(f"Content: {result['content'][:200]}...")
                 st.write("---")
