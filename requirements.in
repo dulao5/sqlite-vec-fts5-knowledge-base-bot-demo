@@ -11,3 +11,5 @@ python-dotenv
 pytest
 langdetect
 pip-tools
+jieba
+mecab-python3

@@ -1,0 +1,37 @@
+digraph G {
+  graph [rankdir=LR, splines=ortho, nodesep=0.6, ranksep=0.8,
+         dpi=100];  // 约 1220x686 像素
+
+  node  [shape=box, style="rounded,filled", fillcolor="white",
+         fontsize=20, fontname="Noto Sans CJK JP", width=3.5,height=1.4];
+  edge  [fontsize=16, fontname="Noto Sans CJK JP", arrowsize=0.8];
+
+  // Nodes
+  docs   [label="社内資料集\n(word, text, markdown)", fillcolor="#eeeeee"];
+  aimig  [label="AI マイグレーション", fillcolor="#cccccc"];
+  kb     [label="ナレッジベース", fillcolor="#eeeeee"];
+  user   [label="ユーザー", fillcolor="#cccccc"];
+  vsearch[label="ベクター検索", fillcolor="#eeeeee"];
+  fts    [label="全文検索", fillcolor="#eeeeee"];
+  merge  [label="結果のマージ・ソート", fillcolor="#eeeeee"];
+  summary[label="自然言語での要約", fillcolor="#cccccc"];
+
+  // Edges
+  docs -> aimig -> kb;
+  user -> kb [label="自然言語検索"];
+
+  kb -> vsearch;
+  kb -> fts;
+
+  vsearch -> merge;
+  fts     -> merge;
+
+  merge -> summary;
+
+  // 可选：把「ベクター検索 / 全文検索」围成一组（视觉更清晰）
+  subgraph cluster_hybrid {
+    label=""; color="#CCCCCC"; style="rounded";
+    kb; vsearch; fts;merge;
+  }
+}
+
